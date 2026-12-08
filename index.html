@@ -234,6 +234,76 @@ body.proj nav.toc,body.proj section:not(#wall),body.proj footer,body.proj .wallf
 body.proj #wall{min-height:100vh}
 body.proj .wall{columns:4 300px}
 body.proj .post q{font-size:28px}
+/* critical perspectives */
+.crit{background:var(--ink);color:var(--paper)}
+.crit .rn{color:var(--ink)}
+.crit .f2{color:var(--pink);text-shadow:.06em .04em 0 var(--blue)}
+.crit .f3{color:var(--paper)}
+.crit .f6{background:var(--pink);color:var(--ink)}
+.crit .small{color:rgba(244,239,227,.72)}
+.crit a{color:#FF8FCB}
+.crit .sticker{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 2px var(--paper)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:22px 0 0}
+@media(min-width:760px){.tabs{display:flex}}
+.tab{min-height:52px;padding:10px 14px;line-height:1.2;border:0;border-radius:var(--r) var(--r) 0 0;font-weight:700;font-size:16px;cursor:pointer;background:rgba(244,239,227,.1);color:var(--paper);transition:background .12s,color .12s}
+.tab[aria-selected=true]{color:var(--ink)}
+@media(max-width:600px){.tab{font-size:14px;padding:8px 6px}.lens{border-radius:0 0 var(--r) var(--r)}}
+.tab[data-l=cog][aria-selected=true]{background:var(--pink)}
+.tab[data-l=env][aria-selected=true]{background:#9DB2E8}
+.tab[data-l=eth][aria-selected=true]{background:#C9B8F0}
+.lens{background:var(--paper);color:var(--ink);border-radius:0 var(--r) var(--r) var(--r);padding:clamp(20px,3.5vw,36px);border-top:8px solid var(--pink)}
+.lens[data-l=env]{border-color:var(--blue)}
+.lens[data-l=eth]{border-color:var(--purple)}
+.lens a{color:var(--blue)}
+.lens h3{font-size:clamp(24px,3vw,30px);font-family:"Abril Fatface",serif;margin-bottom:.3em}
+.lens .cols{display:grid;gap:clamp(20px,3vw,40px)}
+@media(min-width:900px){.lens .cols{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.ev{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.ev li{padding-left:16px;border-left:3px solid var(--ink)}
+.ev b{display:block}
+.ev .src{font-size:14px;color:var(--soft)}
+.side{padding:16px 18px;border-radius:var(--r);background:var(--paper2);margin-bottom:14px}
+.side b,.askq b{display:block;font-family:"Archivo Black",sans-serif;font-weight:400;margin-bottom:4px}
+.askq{padding:16px 18px;border-radius:var(--r);background:var(--ink);color:var(--paper)}
+.askq textarea{margin-top:10px;background:var(--paper);color:var(--ink)}
+.para{display:grid;gap:18px;margin:6px 0 22px}
+@media(min-width:760px){.para{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+.para h4{margin:0 0 8px;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:17px}
+.hb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:14px}
+.hb .y{font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+.hb .t{height:22px;background:var(--paper2);position:relative}
+.hb .t i{position:absolute;inset:0 auto 0 0;background:var(--blue)}
+.hb .t i.pk{background:var(--pink)}
+.hb .v{font-family:"IBM Plex Mono",monospace;font-weight:500;white-space:nowrap;text-align:right}
+.stats{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin:0 0 18px}
+.stat{padding:14px;border-radius:var(--r);box-shadow:inset 0 0 0 2px var(--ink)}
+.stat b{display:block;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(24px,3vw,30px);line-height:1.05}
+.stat span{font-size:14px;line-height:1.35;display:block;margin-top:4px}
+.optout{margin-top:clamp(36px,5vw,56px);display:grid;gap:clamp(20px,3vw,40px)}
+@media(min-width:900px){.optout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.oq{display:grid;gap:14px}
+.q{padding:16px 18px;border-radius:var(--r);background:rgba(244,239,227,.08)}
+.q p{margin:0 0 10px;font-weight:600}
+.yn{display:flex;gap:8px}
+.yn button{min-height:44px;min-width:76px;border:0;border-radius:999px;box-shadow:inset 0 0 0 2px var(--paper);background:transparent;color:var(--paper);font-weight:700;cursor:pointer}
+.yn button[aria-pressed=true]{background:var(--pink);color:var(--ink);box-shadow:none}
+.verdict{padding:clamp(18px,3vw,28px);border-radius:var(--r);background:var(--pink);color:var(--ink)}
+.verdict b{display:block;font-family:"Abril Fatface",serif;font-size:clamp(22px,2.6vw,28px);line-height:1.15;margin-bottom:8px;font-weight:400}
+.verdict.wait{background:rgba(244,239,227,.08);color:var(--paper)}
+.crit .chip{box-shadow:inset 0 0 0 2px var(--paper);color:var(--paper)}
+.crit .chip[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.crit textarea{background:var(--paper);color:var(--ink)}
+.crit label.f{color:var(--paper)}
+.crit .hint{color:rgba(244,239,227,.72)}
+.deep{margin-top:22px;padding-top:18px;border-top:2px solid var(--ink)}
+.deep h4{margin:0 0 10px;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:17px}
+.deep ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+@media(min-width:760px){.deep ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.deep li{font-size:15px;line-height:1.45}
+.deep li a{font-weight:700;display:block}
+.deep li span{display:block;font-size:14px;color:var(--soft)}
+.srcs{margin-top:36px;font-size:14px;color:rgba(244,239,227,.8)}
+.srcs ol{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
 /* zine */
 .zine{background:var(--paper);color:var(--ink);border-radius:2px;padding:clamp(20px,4vw,40px);box-shadow:8px 8px 0 var(--pink),8px 8px 0 2px var(--ink);display:grid;gap:18px}
 .zine h3{font-size:16px;color:var(--blue);margin:0 0 4px}
@@ -257,6 +327,7 @@ footer p{max-width:70ch}
 <a href="#sort" data-s="sort"><i></i>The Sort</a>
 <a href="#encounter" data-s="encounter"><i></i>The Encounter</a>
 <a href="#gallery" data-s="gallery"><i></i>Use Cases</a>
+<a href="#why" data-s="why"><i></i>Critical Lens</a>
 <a href="#edge" data-s="edge"><i></i>Human Edge</a>
 <a href="#wall" data-s="wall"><i></i>The Wall</a>
 <a href="#zine" data-s="zine"><i></i>Your Zine</a>
@@ -345,6 +416,128 @@ footer p{max-width:70ch}
 <div class="chips filters" id="ucf" role="group" aria-label="Filter by framework"></div>
 <div class="uc" id="uc"></div>
 <p class="small" style="margin-top:18px">Several of these ask students to share chat logs or use specific tools. Keep free options available and say plainly what's allowed in each assignment.</p>
+</div></section>
+
+<section class="band crit" id="why"><div class="wrap">
+<div class="sh"><h2 data-r>Critical Perspectives</h2><div class="tools"><span class="sticker">Pre-read, 15 min</span></div></div>
+<p class="lede">Before you decide what to hand to AI, ask why. Here are three lenses that complicate the picture. Each one has evidence and a counterpoint, because the goal is a decision you can defend, not a verdict handed to you.</p>
+<div class="tabs" role="tablist" aria-label="Critical lenses">
+<button class="tab" role="tab" id="t-cog" data-l="cog" aria-selected="true" aria-controls="l-cog">Cognitive debt</button>
+<button class="tab" role="tab" id="t-env" data-l="env" aria-selected="false" aria-controls="l-env" tabindex="-1">Environmental cost</button>
+<button class="tab" role="tab" id="t-eth" data-l="eth" aria-selected="false" aria-controls="l-eth" tabindex="-1">Ethics and equity</button>
+</div>
+
+<div class="lens" role="tabpanel" id="l-cog" data-l="cog" aria-labelledby="t-cog">
+<h3>When the tool does the thinking, the learning doesn't happen</h3>
+<p class="lede">Students can get the finished product without building the capacity behind it. Researchers call this cognitive debt, and it comes due later, when the tool isn't there.</p>
+<div class="cols">
+<ul class="ev">
+<li><b>The weakest brain engagement, and essays nobody remembered writing</b>In an MIT Media Lab study, 54 people wrote essays with ChatGPT, with a search engine, or with nothing. The ChatGPT group showed the weakest brain connectivity on EEG and struggled to quote essays they had just written. <span class="src">Kosmyna et al., 2025. A preprint with a small sample, so treat it as an early signal.</span></li>
+<li><b>Better practice scores, worse exam scores</b>Nearly 1,000 high school math students practiced with unrestricted GPT-4. Their practice scores rose 48%. On the exam without AI, they scored 17% lower than students who never had it. A tutor version with guardrails largely erased the harm. <span class="src">Bastani et al., PNAS, 2025.</span></li>
+<li><b>More trust in AI, less critical thinking</b>Among 319 knowledge workers, the more people trusted AI, the less critical thinking they reported. Their effort shifted from doing the work to checking it. <span class="src">Lee et al., CHI 2025. Self-reported survey data.</span></li>
+<li><b>Heavier AI use, weaker critical thinking</b>A study of 666 people found that those who used AI tools most often scored lower on critical thinking, and that offloading thinking to the tool explained the link. Younger participants relied on AI most. More education went with stronger critical thinking either way. <span class="src">Gerlich, Societies, 2025. Correlational, so it shows a link, not a cause.</span></li>
+</ul>
+<div>
+<div class="side"><b>The other side</b>Design matters. The guardrailed tutor protected learning. And offloading isn't always a loss: calculators freed students for harder math. The real question is which thinking gets offloaded.</div>
+<div class="askq"><b>Ask of your course</b>Which skills must students be able to do without the tool, and how will you know they can?<textarea id="why-cog" data-k="crit.cog" aria-label="Your answer on cognitive debt"></textarea></div>
+</div>
+</div>
+<div class="deep"><h4>Go deeper</h4><ul>
+<li><a href="https://doi.org/10.1016/j.tics.2016.07.002">Cognitive Offloading</a>Risko and Gilbert, Trends in Cognitive Sciences, 2016<span>The foundational review. We offload when we believe a tool is more efficient than our own minds, and those beliefs are often wrong.</span></li>
+<li><a href="https://bjorklab.psych.ucla.edu/wp-content/uploads/sites/13/2016/04/EBjork_RBjork_2011.pdf">Making Things Hard on Yourself, But in a Good Way</a>Bjork and Bjork, 2011<span>Desirable difficulties: spacing, retrieval and struggle build durable learning. A tool that removes all friction can remove the learning too.</span></li>
+<li><a href="https://doi.org/10.3390/soc15010006">AI Tools in Society: Impacts on Cognitive Offloading</a>Gerlich, Societies, 2025<span>Open access. A readable mixed-methods study connecting everyday AI use, offloading and critical thinking.</span></li>
+</ul></div>
+</div>
+
+<div class="lens" role="tabpanel" id="l-env" data-l="env" aria-labelledby="t-env" hidden>
+<h3>Each prompt got leaner. The total kept growing.</h3>
+<p class="lede">AI runs in data centers that draw electricity and water. Google's own 2026 report shows the tension clearly.</p>
+<div class="para">
+<div><h4>Energy per median Gemini text prompt</h4><div class="hb" id="hb-prompt"></div><p class="small" style="margin:8px 0 0;color:var(--soft)">33 times less energy in one year.</p></div>
+<div><h4>Google's total electricity use, terawatt-hours</h4><div class="hb" id="hb-total"></div><p class="small" style="margin:8px 0 0;color:var(--soft)">Up 37% in 2025 alone, and more than double 2021.</p></div>
+</div>
+<div class="stats">
+<div class="stat"><b>14.5M</b><span>tonnes of CO₂e in 2025, up 18% in a year and 81% since 2019</span></div>
+<div class="stat"><b>10.9B</b><span>gallons of water consumed in 2025, up from 8.1B in 2024</span></div>
+<div class="stat"><b>78%</b><span>of freshwater use replenished through watershed projects</span></div>
+<div class="stat"><b>5 drops</b><span>of water per median text prompt (0.26 mL)</span></div>
+</div>
+<div class="cols">
+<div>
+<p>This is the efficiency paradox. When something gets cheaper to use, we use far more of it. The per-prompt numbers can be true while the total footprint grows.</p>
+<ul class="ev" style="margin:16px 0">
+<li><b>Data centres worldwide are set to double their electricity use</b>The International Energy Agency projects data centre electricity use roughly doubling to about 945 TWh by 2030, around 3% of global electricity, with AI the main driver. <span class="src">IEA, Energy and AI, 2025.</span></li>
+<li><b>Water is the overlooked footprint</b>Researchers estimate global AI demand could consume 0.38 to 0.60 billion cubic metres of water in 2027, through data centre cooling and the power plants that supply them. <span class="src">Li et al., Communications of the ACM, 2025.</span></li>
+<li><b>The task matters more than the tool</b>Across 88 models, generating images used far more energy than classifying or generating text. Asking for a picture is not the same as asking a question. <span class="src">Luccioni et al., FAccT 2024.</span></li>
+</ul>
+<p class="small" style="color:var(--soft)">Figures are Google's self-reported data for its own operations in 2025. The per-prompt figure is a median text prompt from May 2025. It doesn't include training models or generating images and video.</p>
+</div>
+<div>
+<div class="side"><b>The other side</b>Google estimates its 2025 footprint would have been five times larger without its clean-energy work. A single text prompt is tiny next to streaming or driving. What matters most is how institutions scale use, not one student's question.</div>
+<div class="askq"><b>Ask of your course</b>Is the learning gain worth the compute? Where would a lighter tool, or no tool, do the job?<textarea id="why-env" data-k="crit.env" aria-label="Your answer on environmental cost"></textarea></div>
+</div>
+</div>
+<div class="deep"><h4>Go deeper</h4><ul>
+<li><a href="https://www.iea.org/reports/energy-and-ai/executive-summary">Energy and AI</a>International Energy Agency, 2025<span>The most cited independent picture of where AI's electricity demand is heading, with ranges for how uncertain it is.</span></li>
+<li><a href="https://arxiv.org/abs/2304.03271">Making AI Less "Thirsty"</a>Li, Yang, Islam and Ren, Communications of the ACM, 2025<span>How AI uses water on site, at power plants and in chip manufacturing, and why where and when models run matters.</span></li>
+<li><a href="https://arxiv.org/abs/2311.16863">Power Hungry Processing</a>Luccioni, Jernite and Strubell, FAccT 2024<span>Compares the energy cost of everyday AI tasks. Useful for choosing the lightest tool that does the job.</span></li>
+</ul></div>
+</div>
+
+<div class="lens" role="tabpanel" id="l-eth" data-l="eth" aria-labelledby="t-eth" hidden>
+<h3>The costs don't fall evenly</h3>
+<p class="lede">AI systems carry the biases of their training data and the choices of the companies that build them. Students whose language is already policed tend to pay first.</p>
+<div class="cols">
+<ul class="ev">
+<li><b>Dialect bias</b>Language models judged speakers of African American English more harshly. They were more likely to match them with less prestigious jobs and to recommend conviction, even while saying nothing openly racist. <span class="src">Hofmann et al., Nature, 2024.</span></li>
+<li><b>Error rates follow skin colour and gender</b>Commercial face-analysis systems misclassified darker-skinned women up to 34.7% of the time, compared with 0.8% for lighter-skinned men. The training data was mostly lighter-skinned faces. <span class="src">Buolamwini and Gebru, FAT* 2018.</span></li>
+<li><b>AI detectors misfire</b>Popular AI detectors flagged 61% of essays by non-native English writers as AI-generated, while classifying native speakers' essays almost perfectly. <span class="src">Liang et al., Patterns, 2023.</span></li>
+<li><b>Hidden labor</b>Workers in Kenya paid less than $2 an hour labeled violent and disturbing content to make ChatGPT safer to use. <span class="src">TIME, 2023.</span></li>
+<li><b>Data and consent</b>Student writing, voices and personal details pasted into free tools may be stored or used to train models. Check the terms and your privacy obligations before requiring a tool.</li>
+</ul>
+<div>
+<div class="side"><b>The other side</b>Refusing AI doesn't remove it from students' futures. Many argue the more equitable move is teaching everyone to use it critically, so the gap isn't between students who learned it and students who didn't.</div>
+<div class="askq"><b>Ask of your course</b>Who benefits and who pays when this tool is in your course? Could you explain your answer to your students?<textarea id="why-eth" data-k="crit.eth" aria-label="Your answer on ethics and equity"></textarea></div>
+</div>
+</div>
+<div class="deep"><h4>Go deeper</h4><ul>
+<li><a href="https://doi.org/10.1145/3442188.3445922">On the Dangers of Stochastic Parrots</a>Bender, Gebru, McMillan-Major and Shmitchell, FAccT 2021<span>The landmark critique of large language models: environmental cost, biased training data and fluent text with no understanding behind it.</span></li>
+<li><a href="https://proceedings.mlr.press/v81/buolamwini18a.html">Gender Shades</a>Buolamwini and Gebru, 2018<span>A short, powerful study of how unrepresentative data turns into unequal outcomes. Works well as a student reading too.</span></li>
+<li><a href="https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research">Guidance for Generative AI in Education and Research</a>UNESCO, 2023<span>A human-centred framework asking institutions to check tools for ethical and pedagogical fit before adopting them.</span></li>
+</ul></div>
+</div>
+
+<div class="optout">
+<div>
+<h3 style="font-family:'Abril Fatface',serif;font-size:clamp(26px,3.4vw,36px);font-weight:400;margin-bottom:.4em">When a student wants to opt out</h3>
+<p>A student's concern is a chance to make your why explicit. Let the learning outcome decide, not the tool. Start by noting what the concern rests on.</p>
+<div class="chips" id="oo-reasons" role="group" aria-label="The student's reason" style="margin-bottom:18px"></div>
+<div class="oq" id="oq"></div>
+</div>
+<div style="display:grid;gap:16px;align-content:start">
+<div class="verdict wait" id="verdict" aria-live="polite"><b>Answer the three questions</b>The recommendation appears here.</div>
+<div class="field" style="margin:0"><label class="f" for="why-mine">My why<span class="hint">Why is AI part of this assignment, or not? Write it the way you'd say it to a student.</span></label><textarea id="why-mine" data-k="crit.why" placeholder="We use AI in this lab write-up because..."></textarea></div>
+</div>
+</div>
+
+<div class="srcs"><b>Sources</b><ol>
+<li>Google, <a href="https://sustainability.google/">2026 Environmental Report</a> (data for 2025): electricity, emissions, water and per-prompt figures.</li>
+<li>Kosmyna et al., <a href="https://arxiv.org/abs/2506.08872">Your Brain on ChatGPT: Accumulation of Cognitive Debt</a>, MIT Media Lab preprint, 2025.</li>
+<li>Bastani et al., <a href="https://doi.org/10.1073/pnas.2422633122">Generative AI without guardrails can harm learning</a>, PNAS, 2025.</li>
+<li>Lee et al., <a href="https://advait.org/files/lee_2025_ai_critical_thinking_survey.pdf">The Impact of Generative AI on Critical Thinking</a>, CHI 2025.</li>
+<li>Hofmann et al., <a href="https://doi.org/10.1038/s41586-024-07856-5">AI generates covertly racist decisions about people based on their dialect</a>, Nature, 2024.</li>
+<li>Liang et al., <a href="https://arxiv.org/abs/2304.02819">GPT detectors are biased against non-native English writers</a>, Patterns, 2023.</li>
+<li>Perrigo, <a href="https://time.com/6247678/openai-chatgpt-kenya-workers/">OpenAI used Kenyan workers on less than $2 per hour</a>, TIME, 2023.</li>
+<li>Gerlich, <a href="https://doi.org/10.3390/soc15010006">AI Tools in Society: Impacts on Cognitive Offloading and the Future of Critical Thinking</a>, Societies, 2025.</li>
+<li>Risko and Gilbert, <a href="https://doi.org/10.1016/j.tics.2016.07.002">Cognitive Offloading</a>, Trends in Cognitive Sciences, 2016.</li>
+<li>Bjork and Bjork, <a href="https://bjorklab.psych.ucla.edu/wp-content/uploads/sites/13/2016/04/EBjork_RBjork_2011.pdf">Making Things Hard on Yourself, But in a Good Way</a>, in Psychology and the Real World, 2011.</li>
+<li>International Energy Agency, <a href="https://www.iea.org/reports/energy-and-ai/executive-summary">Energy and AI</a>, 2025.</li>
+<li>Li, Yang, Islam and Ren, <a href="https://arxiv.org/abs/2304.03271">Making AI Less "Thirsty"</a>, Communications of the ACM, 2025.</li>
+<li>Luccioni, Jernite and Strubell, <a href="https://arxiv.org/abs/2311.16863">Power Hungry Processing</a>, ACM FAccT, 2024.</li>
+<li>Bender, Gebru, McMillan-Major and Shmitchell, <a href="https://doi.org/10.1145/3442188.3445922">On the Dangers of Stochastic Parrots</a>, ACM FAccT, 2021.</li>
+<li>Buolamwini and Gebru, <a href="https://proceedings.mlr.press/v81/buolamwini18a.html">Gender Shades</a>, Proceedings of Machine Learning Research 81, 2018.</li>
+<li>UNESCO, <a href="https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research">Guidance for Generative AI in Education and Research</a>, 2023.</li>
+</ol></div>
 </div></section>
 
 <section class="band alt" id="edge"><div class="wrap">
@@ -492,6 +685,30 @@ $('#uc').addEventListener('click',e=>{const a=e.target.closest('.ucc');if(!a)ret
  if(e.target.closest('[data-post]')){const v=(S.adapt[i]||'').trim();if(!v){toast('Write your adaptation first');return}post({kind:UC[i][0],text:v})}});
 $('#uc').addEventListener('input',e=>{const t=e.target.closest('[data-ai]');if(t){S.adapt[t.dataset.ai]=t.value;save()}});
 
+/* critical perspectives */
+const tabs=$$('.tab');
+const showLens=l=>{tabs.forEach(t=>{const on=t.dataset.l===l;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});$$('.lens').forEach(p=>p.hidden=p.dataset.l!==l)};
+tabs.forEach((t,i)=>{t.onclick=()=>showLens(t.dataset.l);t.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;const n=tabs[(i+d+tabs.length)%tabs.length];n.focus();showLens(n.dataset.l)}});
+const hbar=(rows,max,cls,unit)=>rows.map(([y,v])=>`<span class="y">${y}</span><span class="t"><i class="${cls}" style="width:${(v/max*100).toFixed(1)}%"></i></span><span class="v">${v}${unit}</span>`).join('');
+$('#hb-prompt').innerHTML=hbar([['May 2024',7.92],['May 2025',0.24]],7.92,'pk',' Wh');
+$('#hb-total').innerHTML=hbar([['2021',18.1],['2022',21.6],['2023','25.0'],['2024',31.7],['2025',43.6]],43.6,'','');
+S.crit=S.crit||{};S.crit.oo=S.crit.oo||{};S.crit.reasons=S.crit.reasons||[];
+const RS=['Learning concerns','Environmental','Ethics or justice','Privacy','Faith or values','Access or cost'];
+$('#oo-reasons').innerHTML=RS.map(r=>`<button type="button" class="chip" aria-pressed="${S.crit.reasons.includes(r)}">${r}</button>`).join('');
+$('#oo-reasons').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const r=b.textContent,on=S.crit.reasons.includes(r);S.crit.reasons=on?S.crit.reasons.filter(x=>x!==r):[...S.crit.reasons,r];b.setAttribute('aria-pressed',!on);save()};
+const OQ=[['out','Is using AI itself a stated learning outcome of this course or program?'],['alt','Could the student meet that outcome by studying or critiquing AI, without generating work with it?'],['rig','Can you offer an alternative that is just as rigorous and graded on the same criteria?']];
+$('#oq').innerHTML=OQ.map(q=>`<div class="q" data-q="${q[0]}"><p>${q[1]}</p><div class="yn"><button type="button" data-v="y">Yes</button><button type="button" data-v="n">No</button></div></div>`).join('');
+const VERD={
+ alt:['Offer an alternative path','AI is a means here, not the outcome. Give the student another route to the same learning, and grade it on the same rubric.'],
+ fix:['Design the alternative first','The outcome doesn\'t require AI, but your alternative isn\'t equivalent yet. Build one that asks for the same thinking before you approve the opt-out.'],
+ crit:['Offer a critical engagement path','The student can meet the AI outcome by analyzing, critiquing or observing AI output instead of producing with it. That often builds the outcome more deeply.'],
+ keep:['Keep the requirement and explain why','Using AI is the outcome and there\'s no equivalent route. Share your why openly, address the specific concern, and offer the lightest, most privacy-safe way to take part.']};
+function renderOO(){const o=S.crit.oo;$$('#oq .q').forEach(q=>{const k=q.dataset.q;q.hidden=(k==='alt'&&o.out!=='y')||(k==='rig'&&!(o.out==='n'||(o.out==='y'&&o.alt==='y')));$$('button',q).forEach(b=>b.setAttribute('aria-pressed',o[k]===b.dataset.v))});
+ let v=null;if(o.out==='n'&&o.rig)v=o.rig==='y'?'alt':'fix';else if(o.out==='y'&&o.alt==='n')v='keep';else if(o.out==='y'&&o.alt==='y'&&o.rig)v=o.rig==='y'?'crit':'fix';
+ const el=$('#verdict');el.classList.toggle('wait',!v);el.innerHTML=v?`<b>${VERD[v][0]}</b>${VERD[v][1]}`:'<b>Answer the questions</b>The recommendation appears here.';S.crit.verdict=v?VERD[v][0]:''}
+$('#oq').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.closest('.q').dataset.q,o=S.crit.oo;o[k]=o[k]===b.dataset.v?undefined:b.dataset.v;if(k==='out'){delete o.alt;delete o.rig}if(k==='alt')delete o.rig;renderOO();save()};
+renderOO();
+
 /* human edge */
 const EX=[['Biology','AI can summarize the literature, but a scientist decides which question is worth a year of lab time.'],['Business','AI can draft a marketing plan, but a strategist reads the room in a client meeting and earns trust.'],['English','AI can produce fluent prose, but a writer has something to say and a reason to say it to this audience now.'],['Computer Science','AI can write the function, but an engineer decides what should be built, for whom, and what could go wrong.'],['Social Work','AI can list community resources, but a practitioner builds the relationship that gets someone to actually use them.']];
 $('#ex').innerHTML=EX.map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('');
@@ -542,17 +759,18 @@ function zineText(){const e=S.edge,t=S.sort.tasks,sum=c=>t.filter(x=>x.c===c).re
  if(S.pins.length)L.push('USE CASES I PINNED',...S.pins.map(i=>'- '+UC[i][0]+(S.adapt[i]?': '+S.adapt[i]:'')),'');
  const rd=RD.filter(r=>S.rd[r[0]+'b']||S.rd[r[0]+'a']);if(rd.length)L.push('ASSIGNMENT REDESIGN',...rd.map(r=>`${r[1]}: ${S.rd[r[0]+'b']||'-'} -> ${S.rd[r[0]+'a']||'-'}`),'');
  if(S.mirror.chips.length||S.mirror.notes)L.push('THE MIRROR',[S.mirror.chips.join(', '),S.mirror.notes].filter(Boolean).join('. '),'');
+ const cr=S.crit||{};if(cr.why||cr.verdict||cr.cog||cr.env||cr.eth)L.push('MY WHY',...[cr.why,cr.verdict?'Opt-out decision: '+cr.verdict:'',cr.cog?'Skills without the tool: '+cr.cog:'',cr.env?'Worth the compute: '+cr.env:'',cr.eth?'Who benefits, who pays: '+cr.eth:''].filter(Boolean),'');
  if(S.commit)L.push('MY COMMITMENT',S.commit);return L.join('\n').trim()}
 function renderZine(){const e=S.edge,z=$('#zout');const blk=(h,v)=>`<div><h3>${h}</h3><div class="zs">${esc(v)}</div></div>`;
  const caps=[e.c1,e.c2,e.c3].filter(Boolean).map(c=>'• '+c).join('\n');
- z.innerHTML=`<div class="zt">${esc(stmt()||'Your human edge statement will print here.')}</div><div class="small">${esc([S.me.name,S.me.disc].filter(Boolean).join(', ')||'Add your name and discipline on the Wall.')}</div><div class="zgrid">${blk('Capacities my field needs',caps)}${blk('My encounter',ENC.filter(f=>S.enc[f[0]]).slice(0,4).map(f=>f[1]+': '+S.enc[f[0]]).join('\n'))}${blk('Use cases I pinned',S.pins.map(i=>'• '+UC[i][0]).join('\n'))}${blk('My commitment',S.commit||'')}</div>`}
+ z.innerHTML=`<div class="zt">${esc(stmt()||'Your human edge statement will print here.')}</div><div class="small">${esc([S.me.name,S.me.disc].filter(Boolean).join(', ')||'Add your name and discipline on the Wall.')}</div><div class="zgrid">${blk('Capacities my field needs',caps)}${blk('My encounter',ENC.filter(f=>S.enc[f[0]]).slice(0,4).map(f=>f[1]+': '+S.enc[f[0]]).join('\n'))}${blk('Use cases I pinned',S.pins.map(i=>'• '+UC[i][0]).join('\n'))}${blk('My why',(S.crit&&S.crit.why)||'')}${blk('My commitment',S.commit||'')}</div>`}
 $('#zcopy').onclick=async()=>{try{await navigator.clipboard.writeText(zineText());toast('Copied. Paste it into an email or your notes.')}catch(e){toast("Couldn't copy here. Try selecting the text.")}};
 $('#zdl').hidden=false;
 $('#zdl').onclick=()=>{const u=URL.createObjectURL(new Blob([zineText()],{type:'text/plain'})),a=document.createElement('a');a.href=u;a.download='my-human-edge-zine.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 let armed=false;$('#zreset').onclick=()=>{if(!armed){armed=true;$('#zreset').textContent='Tap again to erase everything';setTimeout(()=>{armed=false;$('#zreset').textContent='Start over'},3000);return}try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
 
 /* contents strip: current section + done marks */
-const done={mirror:()=>S.mirror.chips.length||S.mirror.notes,sort:()=>!S.sort.sample,encounter:()=>Object.values(S.enc).some(Boolean),gallery:()=>S.pins.length,edge:()=>stmt(),wall:()=>(S.mine||[]).length,zine:()=>S.commit};
+const done={mirror:()=>S.mirror.chips.length||S.mirror.notes,sort:()=>!S.sort.sample,encounter:()=>Object.values(S.enc).some(Boolean),gallery:()=>S.pins.length,why:()=>S.crit&&(S.crit.why||S.crit.verdict),edge:()=>stmt(),wall:()=>(S.mine||[]).length,zine:()=>S.commit};
 function marks(){$$('#toc a').forEach(a=>a.classList.toggle('done',!!done[a.dataset.s]?.()))}
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){$$('#toc a').forEach(a=>{const on=a.dataset.s===en.target.id;a.classList.toggle('on',on);if(on){const row=$('#toc');row.scrollTo({left:a.offsetLeft-row.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}})}}),{rootMargin:'-45% 0px -50% 0px'});
 $$('section[id]').forEach(s=>io.observe(s));

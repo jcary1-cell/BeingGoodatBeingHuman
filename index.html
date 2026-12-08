@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Being Good at Being Human</title>
+<meta name="description" content="A risograph-style field zine for faculty: sort course tasks into AI, human and together, design an AI encounter, and define the human edge of your discipline.">
+<meta property="og:title" content="Being Good at Being Human">
+<meta property="og:description" content="A field zine for faculty on shifting human capital in the age of AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Rubik+Mono+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a handmade workshop zine, crisp and confident, never cute
+   IDEA   a two-colour risograph zine passed around the room, pink and blue ink overprinting to purple
+   PICTURE the Sort: course tasks dropped into AI / Human / Together, printing a live ink bar of where student time goes
+   COLOUR cream stock, riso Medium Blue = AI, Fluorescent Pink = Human, their overprint purple = Together, blue-black ink for text
+   TYPE   cut-and-paste headlines (Abril Fatface, Archivo Black, Rubik Mono One, Instrument Serif) over Instrument Sans; Plex Mono for machine text
+   LAYOUT one long zine of spreads with a sticky contents strip; phone first, two columns from 900px */
+:root{color-scheme:light;--paper:#F4EFE3;--paper2:#EAE1CC;--ink:#1E2340;--soft:#4A4F6E;--blue:#3255A4;--pink:#FF48B0;--purple:#321871;--line:rgba(30,35,64,.22);--r:4px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:68px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .13 0 0 0 0 .25 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:var(--blue);text-underline-offset:3px}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.band{padding:clamp(36px,6vw,84px) max(5vw,16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+p{margin:0 0 .8em;max-width:64ch}
+.lede{font-size:clamp(18px,2.2vw,21px);line-height:1.45}
+.small{font-size:14px;color:var(--soft)}
+/* cut-and-paste lettering */
+.rn{display:inline-block;padding:.04em .16em .02em;margin:.05em .04em;line-height:1;letter-spacing:-.01em}
+.f1{font-family:"Abril Fatface",serif;background:var(--pink);transform:rotate(-2deg)}
+.f2{font-family:"Archivo Black",sans-serif;color:var(--blue);text-shadow:.06em .04em 0 rgba(255,72,176,.75)}
+.f3{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:1.08em}
+.f4{font-family:"Rubik Mono One",sans-serif;background:var(--blue);color:var(--paper);transform:rotate(1.5deg);font-size:.72em;padding:.18em .26em}
+.f5{font-family:"Abril Fatface",serif;background:var(--paper);box-shadow:inset 0 0 0 2px var(--ink);transform:rotate(-1deg)}
+.f6{font-family:"Archivo Black",sans-serif;background:var(--ink);color:var(--pink);transform:rotate(.8deg)}
+h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
+h2{font-size:clamp(34px,6vw,54px);line-height:1.02;margin-bottom:.35em}
+h3{font-family:"Archivo Black",sans-serif;font-size:20px;line-height:1.2;margin-bottom:.4em}
+/* contents strip */
+nav.toc{position:sticky;top:0;z-index:40;background:var(--ink);color:var(--paper)}
+nav.toc .row{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:0 max(2vw,8px)}
+nav.toc .row::-webkit-scrollbar{display:none}
+nav.toc a{flex:none;color:var(--paper);text-decoration:none;font-weight:600;font-size:15px;padding:16px 12px 14px;display:flex;align-items:center;gap:8px;border-bottom:3px solid transparent}
+nav.toc a:hover{color:var(--pink)}
+nav.toc a.on{border-color:var(--pink)}
+nav.toc i{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;display:inline-block}
+nav.toc a.done i{background:var(--pink);box-shadow:none}
+/* cover */
+.cover{display:grid;gap:28px;align-items:end;padding-top:clamp(28px,5vw,64px)}
+.cover h1{font-size:clamp(48px,10.5vw,124px);line-height:.98}
+.cover h1 .big{font-size:1.25em}
+@media(min-width:900px){.cover h1{font-size:clamp(56px,6.4vw,92px)}.cover{align-items:center}}
+.cover .meta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px}
+.sticker{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;padding:7px 12px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 2px var(--ink)}
+.sticker.pk{background:var(--pink);box-shadow:none}
+.venn{position:relative;aspect-ratio:1.45;width:100%;max-width:620px;justify-self:center}
+.venn .c{position:absolute;top:6%;width:62%;aspect-ratio:1;border-radius:50%;mix-blend-mode:multiply}
+.venn .c.ai{left:2%;background:var(--blue)}
+.venn .c.hu{right:2%;background:var(--pink)}
+.venn .c.ai::after,.venn .c.hu::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(244,239,227,.55) 1.1px,transparent 1.6px) 0 0/7px 7px;mask:linear-gradient(160deg,#000 0,transparent 55%)}
+.venn .c.ghost{background:none;box-shadow:inset 0 0 0 2px var(--ink);transform:translate(7px,5px);mix-blend-mode:normal;opacity:.5}
+.venn .lab{position:absolute;font-family:"Archivo Black",sans-serif;font-size:clamp(14px,2.4vw,20px);background:var(--paper);padding:4px 10px;box-shadow:inset 0 0 0 2px var(--ink);white-space:nowrap}
+.venn .lab.l1{left:4%;bottom:4%;transform:rotate(-3deg)}
+.venn .lab.l2{right:4%;bottom:4%;transform:rotate(2deg)}
+.venn .lab.l3{left:50%;top:44%;transform:translate(-50%,-50%) rotate(-1deg);background:var(--paper);color:var(--purple)}
+@media(min-width:900px){.cover{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border:0;border-radius:var(--r);background:var(--ink);color:var(--paper);font-weight:700;cursor:pointer;text-decoration:none;transition:transform .12s ease,background .12s}
+.btn:hover{background:var(--blue)}
+.btn:active{transform:translateY(1px)}
+.btn.pk{background:var(--pink);color:var(--ink)}
+.btn.pk:hover{background:#ff2fa3}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn.sm{min-height:40px;padding:6px 12px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:42px;padding:8px 14px;border:0;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 2px var(--ink);font-weight:600;font-size:15px;cursor:pointer;transition:background .12s,color .12s}
+.chip[aria-pressed=true]{background:var(--blue);color:var(--paper);box-shadow:none}
+/* fields */
+label.f{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+.hint{display:block;font-weight:400;color:var(--soft);font-size:14px}
+input[type=text],textarea{width:100%;font-size:16px;padding:12px 14px;border:0;border-radius:var(--r);background:#FBF8F1;box-shadow:inset 0 0 0 2px var(--line);transition:box-shadow .12s}
+input[type=text]:focus,textarea:focus{outline:0;box-shadow:inset 0 0 0 2px var(--blue)}
+textarea{min-height:92px;resize:vertical;line-height:1.45}
+.field{margin-bottom:18px}
+.grid2{display:grid;gap:clamp(24px,4vw,56px)}
+@media(min-width:900px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid2.wide{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}}
+.panel{background:#FBF8F1;border-radius:var(--r);padding:clamp(18px,3vw,28px);box-shadow:inset 0 0 0 2px var(--ink)}
+.saved{font-size:14px;color:var(--soft);min-height:20px}
+/* section heads */
+.sh{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 24px;margin-bottom:20px}
+.sh .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.alt{background:var(--paper2)}
+.inkband{background:var(--blue);color:var(--paper)}
+.inkband a{color:var(--paper)}
+.inkband .rn{color:var(--ink)}
+.inkband .f2{color:var(--pink);text-shadow:.06em .04em 0 var(--ink)}
+.inkband .f6{color:var(--pink)}
+.inkband .f4{background:var(--paper);color:var(--blue)}
+.inkband .small{color:rgba(244,239,227,.8)}
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:4px;background:var(--ink);color:var(--paper);border-radius:999px;padding:4px 4px 4px 14px}
+.timer b{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:17px;min-width:3.2em;font-variant-numeric:tabular-nums}
+.timer button{width:38px;height:38px;border-radius:50%;border:0;background:var(--pink);color:var(--ink);font-weight:700;cursor:pointer}
+.timer button.rs{background:transparent;color:var(--paper)}
+.timer.end b{color:var(--pink)}
+/* mirror */
+.machine{font-family:"IBM Plex Mono",monospace;font-size:15px;line-height:1.6;background:var(--ink);color:#DDE2F5;padding:20px 22px;border-radius:var(--r);position:relative}
+.machine::before{content:"Machine draft";position:absolute;top:-13px;left:16px;background:var(--pink);color:var(--ink);font:700 13px "Instrument Sans",sans-serif;padding:3px 10px;border-radius:999px}
+.machine mark{background:none;color:inherit;text-decoration:line-through;text-decoration-color:var(--pink);text-decoration-thickness:3px}
+/* the sort */
+.sortwrap{display:grid;gap:18px}
+.tray{display:flex;flex-wrap:wrap;gap:10px;min-height:64px;padding:14px;border-radius:var(--r);border:2px dashed var(--line);background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(30,35,64,.04) 10px 20px)}
+.tray:empty::before{content:"All sorted. Add another task, or move one by tapping its column buttons.";color:var(--soft);font-size:15px;align-self:center}
+.bins{display:grid;gap:12px}
+@media(min-width:760px){.bins{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.bin{border-radius:var(--r);padding:0 0 12px;min-height:120px;background:#FBF8F1;box-shadow:inset 0 0 0 2px var(--ink);transition:box-shadow .12s,transform .12s}
+.bin.over{box-shadow:inset 0 0 0 4px var(--ink);transform:translateY(-2px)}
+.bin header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:12px 14px;margin-bottom:10px;font-family:"Archivo Black",sans-serif;font-size:18px;border-radius:var(--r) var(--r) 0 0}
+.bin header span{font-family:"IBM Plex Mono",monospace;font-size:14px;white-space:nowrap}
+.bin[data-c=ai] header{background:var(--blue);color:var(--paper)}
+.bin[data-c=hum] header{background:var(--pink)}
+.bin[data-c=tog] header{background:var(--purple);color:var(--paper)}
+.bin .list{display:grid;gap:8px;padding:0 10px}
+.card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;background:var(--paper);border-radius:var(--r);padding:8px 10px 8px 4px;box-shadow:0 0 0 1.5px var(--ink),3px 3px 0 var(--ink);font-size:15px;line-height:1.3;user-select:none}
+.tray .card{width:min(100%,340px)}
+.grip{grid-row:span 2;width:26px;height:100%;min-height:44px;cursor:grab;touch-action:none;background:radial-gradient(circle,var(--ink) 1.4px,transparent 1.8px) center/7px 7px;opacity:.5;border:0;padding:0}
+.card .tt{font-weight:600}
+.card .ctl{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}
+.card .grp{display:flex;align-items:center;gap:5px}
+.card .hg{margin-left:auto}
+.card .ctl button{min-width:34px;height:32px;border-radius:999px;border:0;box-shadow:inset 0 0 0 1.5px var(--ink);background:transparent;font-size:13px;font-weight:700;cursor:pointer;padding:0 9px}
+.card .ctl button.on{background:var(--ink);color:var(--paper)}
+.card .ctl .hrs{font-family:"IBM Plex Mono",monospace;font-size:13px;white-space:nowrap;margin-left:auto}
+.card .ctl .x{box-shadow:none;opacity:.55}
+.drag{position:fixed;z-index:60;pointer-events:none;transform:rotate(-2deg);opacity:.95}
+.addrow{display:flex;gap:8px}
+.addrow input{flex:1}
+/* ink bar */
+.result{display:grid;gap:22px}
+.bignum{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;font-family:"Archivo Black",sans-serif;font-size:clamp(44px,8vw,84px);line-height:1}
+.bignum small{font:600 16px "Instrument Sans",sans-serif;color:var(--soft);flex-basis:100%;order:-1}
+.bignum .arrow{font-family:"Instrument Serif",serif;font-style:italic;font-size:.6em;color:var(--soft)}
+.bignum .to{color:var(--pink);text-shadow:.04em .03em 0 var(--blue)}
+.inkrow{display:grid;gap:6px}
+.inkrow .lbl{display:flex;justify-content:space-between;font-weight:700;font-size:15px}
+.ink{display:flex;height:58px;border-radius:2px;overflow:hidden;background:var(--paper2);position:relative}
+.seg{position:relative;height:100%;transition:width .35s cubic-bezier(.2,.7,.2,1);overflow:hidden}
+.seg span{position:absolute;left:8px;bottom:6px;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:14px;white-space:nowrap}
+.seg.ai{background:var(--blue);color:var(--paper)}
+.seg.hum{background:var(--pink)}
+.seg.tog{background:var(--pink)}
+.seg.tog::before{content:"";position:absolute;inset:0 -2px 0 2px;background:var(--blue);mix-blend-mode:multiply}
+.seg.tog span{color:var(--paper);z-index:1}
+.seg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(244,239,227,.35) 1px,transparent 1.5px) 0 0/6px 6px;pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px}
+.legend i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;background:linear-gradient(90deg,var(--pink) var(--p,0%),var(--line) var(--p,0%));border-radius:4px}
+input[type=range]::-moz-range-track{height:8px;background:var(--line);border-radius:4px}
+input[type=range]::-moz-range-progress{height:8px;background:var(--pink);border-radius:4px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--ink);border:3px solid var(--paper);box-shadow:0 0 0 2px var(--ink)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--ink);border:3px solid var(--paper);box-shadow:0 0 0 2px var(--ink)}
+/* frameworks */
+.fw{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.fwc{text-align:left;border:0;border-radius:var(--r);padding:16px 16px 14px;background:var(--paper);box-shadow:inset 0 0 0 2px var(--ink);cursor:pointer;transition:background .12s,color .12s;min-height:96px}
+.fwc b{display:block;font-family:"Archivo Black",sans-serif;font-size:19px;margin-bottom:6px;font-weight:400}
+.fwc .q{display:block;font-size:15px;line-height:1.4}
+.fwc .try{display:none;font-size:14px;margin-top:10px;padding-top:10px;border-top:1.5px solid currentColor}
+.fwc[aria-expanded=true]{background:var(--ink);color:var(--paper)}
+.fwc[aria-expanded=true] b{color:var(--pink)}
+.fwc[aria-expanded=true] .try{display:block}
+.moves{display:grid;gap:10px;margin:24px 0}
+@media(min-width:760px){.moves{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.move{padding:16px 18px;border-radius:var(--r);color:var(--ink)}
+.move:nth-child(1){background:var(--pink)}
+.move:nth-child(2){background:var(--blue);color:var(--paper)}
+.move:nth-child(3){background:var(--purple);color:var(--paper)}
+.move b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:22px;display:block}
+/* gallery */
+.filters{margin:10px 0 20px}
+.uc{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.ucc{position:relative;display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:var(--r);background:var(--paper);box-shadow:inset 0 0 0 2px var(--ink)}
+.ucc:nth-child(3n+1){transform:rotate(-.4deg)}
+.ucc:nth-child(3n+2){transform:rotate(.35deg)}
+.ucc h3{font-size:22px;margin:0}
+.ucc .fwtag{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--blue);color:var(--paper)}
+.ucc .row2{font-size:14px;color:var(--soft)}
+.ucc .row2 b{color:var(--ink)}
+.ucc .act{display:flex;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.ucc.pinned{box-shadow:inset 0 0 0 2px var(--ink),6px 6px 0 var(--pink)}
+.ucc .adapt{display:none;width:100%}
+.ucc.open .adapt{display:grid;gap:8px}
+/* human edge */
+.mad{font-size:clamp(20px,2.6vw,26px);line-height:1.9;font-family:"Instrument Serif",serif}
+.mad input{display:inline-block;width:auto;min-width:9em;max-width:100%;font:18px "Instrument Sans",sans-serif;padding:6px 10px;margin:0 2px;vertical-align:middle;background:transparent;border-radius:0;box-shadow:inset 0 -2px 0 var(--ink)}
+.mad input:focus{box-shadow:inset 0 -3px 0 var(--pink)}
+.snap{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px}
+.snap>div{flex:0 0 min(86%,340px);scroll-snap-align:start;padding:18px;border-radius:var(--r);background:var(--pink)}
+.snap>div:nth-child(even){background:var(--blue);color:var(--paper)}
+.snap b{font-family:"Archivo Black",sans-serif;font-weight:400;display:block;margin-bottom:6px}
+.snapnav{display:flex;gap:8px}
+table.rd{width:100%;border-collapse:collapse;font-size:15px}
+.rd th,.rd td{text-align:left;padding:8px 6px;vertical-align:top;border-bottom:1.5px solid var(--line)}
+.rd th{font-size:14px}
+.rd td:first-child{font-weight:700;width:28%}
+.rd textarea{min-height:64px;font-size:16px}
+/* wall */
+.wallhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:end;margin-bottom:22px}
+.status{font-size:14px;display:flex;align-items:center;gap:8px}
+.status i{width:10px;height:10px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 2px var(--paper)}
+.status.live i{background:var(--pink)}
+.wall{columns:3 280px;column-gap:14px}
+.post{break-inside:avoid;margin:0 0 14px;padding:18px 18px 14px;border-radius:2px;background:var(--paper);color:var(--ink);position:relative}
+.post:nth-child(4n+2){background:var(--pink)}
+.post:nth-child(4n+3){transform:rotate(-.6deg)}
+.post:nth-child(5n+4){background:#D9E0F2}
+.post q{display:block;font-family:"Instrument Serif",serif;font-size:22px;line-height:1.3;quotes:none;margin-bottom:12px}
+.post .who{font-size:14px;font-weight:700}
+.post .kind{position:absolute;top:-10px;right:12px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--ink);color:var(--paper)}
+.post .del{position:absolute;bottom:8px;right:8px;border:0;background:transparent;font-size:13px;text-decoration:underline;cursor:pointer;color:inherit;min-height:32px}
+.empty{column-span:all;padding:28px;border:2px dashed rgba(244,239,227,.6);border-radius:var(--r);font-size:16px}
+.wallform{display:grid;gap:12px;margin-bottom:26px}
+@media(min-width:760px){.wallform{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end}}
+.wallform input{background:var(--paper);color:var(--ink)}
+.wallform label{color:var(--paper)}
+body.proj nav.toc,body.proj section:not(#wall),body.proj footer,body.proj .wallform,body.proj .projhide{display:none}
+body.proj #wall{min-height:100vh}
+body.proj .wall{columns:4 300px}
+body.proj .post q{font-size:28px}
+/* zine */
+.zine{background:var(--paper);color:var(--ink);border-radius:2px;padding:clamp(20px,4vw,40px);box-shadow:8px 8px 0 var(--pink),8px 8px 0 2px var(--ink);display:grid;gap:18px}
+.zine h3{font-size:16px;color:var(--blue);margin:0 0 4px}
+.zine .zt{font-family:"Abril Fatface",serif;font-size:clamp(28px,4vw,40px);line-height:1.05}
+.zine .zs{font-size:16px;white-space:pre-wrap}
+.zine .zs:empty::before{content:"Nothing yet.";color:var(--soft)}
+.zgrid{display:grid;gap:18px}
+@media(min-width:760px){.zgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:var(--r);font-weight:600;z-index:70;transition:transform .2s ease,opacity .2s;max-width:calc(100% - 32px);opacity:0;visibility:hidden}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+footer{padding:40px max(5vw,16px);background:var(--ink);color:var(--paper);font-size:15px}
+footer p{max-width:70ch}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){.cover .venn{max-width:420px}.bin header{font-size:17px}.rd td:first-child{width:34%}}
+</style>
+</head>
+<body>
+<nav class="toc" aria-label="Zine contents"><div class="row" id="toc">
+<a href="#cover" data-s="cover"><i></i>Cover</a>
+<a href="#mirror" data-s="mirror"><i></i>The Mirror</a>
+<a href="#sort" data-s="sort"><i></i>The Sort</a>
+<a href="#encounter" data-s="encounter"><i></i>The Encounter</a>
+<a href="#gallery" data-s="gallery"><i></i>Use Cases</a>
+<a href="#edge" data-s="edge"><i></i>Human Edge</a>
+<a href="#wall" data-s="wall"><i></i>The Wall</a>
+<a href="#zine" data-s="zine"><i></i>Your Zine</a>
+</div></nav>
+
+<section class="band" id="cover"><div class="wrap cover">
+<div>
+<h1><span class="rn f1">Being</span><span class="rn f2">Good</span><span class="rn f3">at</span><span class="rn f4">Being</span><br><span class="rn f2 big">Human</span></h1>
+<div class="meta"><span class="sticker pk">Faculty field zine</span><span class="sticker">45 to 60 minutes</span><span class="sticker">Work at your own pace</span></div>
+<p class="lede">AI can now do a lot of what we've asked students to spend their hours on. This zine helps you move that time toward the work only people do well, and name exactly what that is in your field.</p>
+<p>Work through it on your phone alongside the paper handouts. Everything you type saves on this device, and at the end it all folds into your own zine page.</p>
+<a class="btn pk" href="#mirror">Start with the Mirror</a>
+</div>
+<div class="venn" role="img" aria-label="Two overlapping ink circles: blue for what AI does well, pink for what humans do well, and purple where they overlap for work that's better together">
+<div class="c ai"></div><div class="c hu"></div><div class="c ai ghost"></div>
+<span class="lab l1">AI does it</span><span class="lab l2">Humans do it</span><span class="lab l3">Better together</span>
+</div>
+</div></section>
+
+<section class="band alt" id="mirror"><div class="wrap">
+<div class="sh"><h2 data-r>The Mirror</h2><div class="tools"><span class="sticker">8 min</span><div class="timer" data-sec="180"><b>3:00</b><button type="button" class="go" aria-label="Start timer">▶</button><button type="button" class="rs" aria-label="Reset timer">↺</button></div></div></div>
+<div class="grid2 wide">
+<div>
+<p class="lede">Take the assignment you're proudest of. Paste the prompt into any AI tool, exactly as you'd give it to students. Give it three minutes.</p>
+<p>Then read what comes back the way you'd read a student's work. Would it get a B? What did it get right? What's missing that you'd never accept?</p>
+<div class="machine" aria-label="Example of an AI draft with weak lines struck through"><mark>In today's rapidly evolving world, community health is more important than ever.</mark> Access to fresh food shapes long-term outcomes, and food deserts affect many urban neighborhoods. <mark>There are many factors to consider, and stakeholders must work together.</mark></div>
+<p class="small" style="margin-top:10px">Sample AI draft. The struck lines are fluent and say nothing.</p>
+</div>
+<div class="panel">
+<label class="f" id="mchips-l">What was missing? Tap all that apply.</label>
+<div class="chips" id="mchips" role="group" aria-labelledby="mchips-l"></div>
+<div class="field" style="margin-top:18px"><label class="f" for="m-notes">Your notes<span class="hint">What would only a real student, in your class, at this university, bring to it?</span></label>
+<textarea id="m-notes" data-k="mirror.notes" placeholder="It had no point of view. It didn't know our students or our city."></textarea></div>
+<p class="small" style="margin:0">If AI can produce the artifact, the artifact isn't the learning anymore. So where is the learning?</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="sort"><div class="wrap">
+<div class="sh"><h2 data-r>The Sort</h2><div class="tools"><span class="sticker">10 min</span><div class="timer" data-sec="420"><b>7:00</b><button type="button" class="go" aria-label="Start timer">▶</button><button type="button" class="rs" aria-label="Reset timer">↺</button></div></div></div>
+<p class="lede">Where do student hours go in one of your courses? List the tasks, then drop each into a column. Drag by the dotted grip, or tap the column buttons.</p>
+<div class="grid2 wide" style="margin-top:22px">
+<div class="sortwrap">
+<div class="field" style="margin:0"><label class="f" for="s-course">Course</label><input type="text" id="s-course" data-k="sort.course" placeholder="e.g. ENG 131 Composition"></div>
+<div><label class="f" for="s-new">Add a task students do</label>
+<form class="addrow" id="s-add"><input type="text" id="s-new" placeholder="e.g. Annotate a primary source" autocomplete="off"><button class="btn sm" type="submit">Add</button></form></div>
+<div class="tray" id="tray" data-c="" aria-label="Unsorted tasks"></div>
+<p class="small" id="s-sample" style="margin:0">These are sample tasks to show how it works. Delete them and add your own.</p>
+</div>
+<div class="result">
+<div class="bignum" aria-live="polite"><small>Share of student time on human work</small><span id="r-now">0%</span><span class="arrow">to</span><span class="to" id="r-to">0%</span></div>
+<div class="inkrow"><div class="lbl"><span>Now</span><span class="mono" id="r-hrs"></span></div><div class="ink" id="bar-now"></div></div>
+<div class="inkrow"><div class="lbl"><span>After the shift</span></div><div class="ink" id="bar-to"></div></div>
+<div class="legend"><span><i style="background:var(--blue)"></i>AI does it well</span><span><i style="background:var(--pink)"></i>Humans do it better</span><span><i style="background:var(--purple)"></i>Better together</span></div>
+<div><label class="f" for="s-shift">Move AI-column hours into human work: <span id="s-shift-v">50%</span></label>
+<input type="range" id="s-shift" min="0" max="100" step="5" value="50"></div>
+<p class="small" style="margin:0">Push back on easy sorts. Summarizing may be AI work, but deciding which source to trust is human work. Split tasks finer when you can.</p>
+</div>
+</div>
+<div class="bins" id="bins" style="margin-top:26px">
+<div class="bin" data-c="ai"><header>AI does it <span id="h-ai"></span></header><div class="list"></div></div>
+<div class="bin" data-c="hum"><header>Humans do it <span id="h-hum"></span></header><div class="list"></div></div>
+<div class="bin" data-c="tog"><header>Better together <span id="h-tog"></span></header><div class="list"></div></div>
+</div>
+</div></section>
+
+<section class="band alt" id="encounter"><div class="wrap">
+<div class="sh"><h2 data-r>Design the Encounter</h2><div class="tools"><span class="sticker">12 min</span><div class="timer" data-sec="480"><b>8:00</b><button type="button" class="go" aria-label="Start timer">▶</button><button type="button" class="rs" aria-label="Reset timer">↺</button></div></div></div>
+<p class="lede">Students are already using AI. The question is whether the encounter is designed. The humanities already give us the tools. Tap a lens to see the question it asks.</p>
+<div class="fw" id="fw" style="margin-top:20px"></div>
+<div class="moves">
+<div class="move"><b>Before</b>Students commit to their own thinking first: a claim, a hypothesis, a sketch, a question.</div>
+<div class="move"><b>During</b>AI plays a defined role, and the student has to push back on it at least once.</div>
+<div class="move"><b>After</b>Students reflect on what changed, what AI got wrong, and what they'd defend in person.</div>
+</div>
+<div class="panel">
+<h3>Encounter Design Canvas</h3>
+<p class="small">Pick one task from your Better together column.</p>
+<div class="grid2" style="margin-top:14px" id="canvas"></div>
+</div>
+</div></section>
+
+<section class="band" id="gallery"><div class="wrap">
+<div class="sh"><h2 data-r>Use Case Gallery</h2><div class="tools"><span class="sticker">8 min</span></div></div>
+<p class="lede">Ten designs you can run this semester with free tools. Each one gives AI the routine part and gives students the judgment. Pin two, then write how you'd adapt one for your field.</p>
+<div class="chips filters" id="ucf" role="group" aria-label="Filter by framework"></div>
+<div class="uc" id="uc"></div>
+<p class="small" style="margin-top:18px">Several of these ask students to share chat logs or use specific tools. Keep free options available and say plainly what's allowed in each assignment.</p>
+</div></section>
+
+<section class="band alt" id="edge"><div class="wrap">
+<div class="sh"><h2 data-r>Define Your Human Edge</h2><div class="tools"><span class="sticker">14 min</span><div class="timer" data-sec="300"><b>5:00</b><button type="button" class="go" aria-label="Start timer">▶</button><button type="button" class="rs" aria-label="Reset timer">↺</button></div></div></div>
+<div class="grid2 wide">
+<div>
+<p class="lede">The heart of the session. Be specific to your field. Not "critical thinking" but the exact judgment a good graduate in your discipline makes.</p>
+<div class="snap" id="ex"></div>
+<div class="snapnav"><button class="btn sm ghost" type="button" id="exp" aria-label="Previous example">←</button><button class="btn sm ghost" type="button" id="exn" aria-label="Next example">→</button></div>
+</div>
+<div class="panel">
+<div class="field"><label class="f" for="e-disc">My discipline</label><input type="text" id="e-disc" data-k="me.disc" placeholder="e.g. Biology"></div>
+<div class="mad">In my field, AI can <input type="text" id="e-ai" data-k="edge.ai" aria-label="What AI can do" placeholder="summarize the literature">, but a graduate who is good at being human can <input type="text" id="e-hu" data-k="edge.hu" aria-label="What a human graduate can do" placeholder="decide which question is worth a year of work">, because <input type="text" id="e-bc" data-k="edge.bc" aria-label="Because" placeholder="that takes taste, stakes and accountability">.</div>
+<p class="small" id="e-preview" style="margin-top:12px"></p>
+</div>
+</div>
+<div class="grid2" style="margin-top:34px">
+<div class="panel">
+<h3>Three human capacities my field needs</h3>
+<div class="field"><input type="text" id="c1" data-k="edge.c1" aria-label="Capacity 1" placeholder="Spotting when a dataset doesn't represent the community it describes"></div>
+<div class="field"><input type="text" id="c2" data-k="edge.c2" aria-label="Capacity 2"></div>
+<div class="field"><input type="text" id="c3" data-k="edge.c3" aria-label="Capacity 3"></div>
+<div class="field"><label class="f" for="e-now">Where my courses build these now</label><textarea id="e-now" data-k="edge.now"></textarea></div>
+<div class="field" style="margin:0"><label class="f" for="e-could">Where they don't, but could</label><textarea id="e-could" data-k="edge.could"></textarea></div>
+</div>
+<div class="panel">
+<h3>Redesign one assignment</h3>
+<p class="small">Keep the learning goal. Change where student effort goes.</p>
+<div class="scroll"><table class="rd stack" id="rd"><thead><tr><th></th><th>Before</th><th>After</th></tr></thead><tbody></tbody></table></div>
+</div>
+</div>
+</div></section>
+
+<section class="band inkband" id="wall"><div class="wrap">
+<div class="wallhead"><div><h2 data-r>The Wall</h2><p class="projhide" style="margin:0">Post your human edge statement. Everyone's lands here, on phones and on the projector.</p></div>
+<div class="tools" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="status" id="wstat"><i></i><span>Connecting…</span></span><button class="btn sm pk" type="button" id="proj">Projector view</button></div></div>
+<form class="wallform" id="wform">
+<div><label class="f" for="w-name">First name</label><input type="text" id="w-name" data-k="me.name" placeholder="Your first name" autocomplete="given-name"></div>
+<div><label class="f" for="w-disc">Discipline</label><input type="text" id="w-disc" data-k="me.disc" placeholder="Your department"></div>
+<button class="btn pk" type="submit">Post my statement</button>
+</form>
+<div class="wall" id="wallg"></div>
+</div></section>
+
+<section class="band" id="zine"><div class="wrap">
+<div class="sh"><h2 data-r>Your Zine</h2><div class="tools"><span class="sticker">8 min</span></div></div>
+<div class="grid2 wide">
+<div>
+<p class="lede">Everything you wrote, folded into one page. Add your commitment, then copy it to keep.</p>
+<div class="field"><label class="f" for="z-commit">In the next two weeks I will try…</label><textarea id="z-commit" data-k="commit" placeholder="Critique the Bot in BIO 210, week 6"></textarea></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="zcopy">Copy my zine</button><button class="btn ghost" type="button" id="zdl" hidden>Download as text</button><button class="btn ghost" type="button" id="zreset">Start over</button></div>
+<p class="saved" id="zsaved"></p>
+</div>
+<div class="zine" id="zout"></div>
+</div>
+</div></section>
+
+<footer><p><b>Being Good at Being Human.</b> Shifting human capital for faculty in the age of AI. AI raised the floor. Our job is to raise the ceiling, and that's human work.</p><p class="small" style="color:rgba(244,239,227,.75);margin:0">Your answers stay on this device unless you post to the wall.</p></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='bgbh.v1';
+const SAMPLE=[{id:'t1',t:"Summarize the week's readings",h:3,c:'ai'},{id:'t2',t:'Write a first draft',h:4,c:'tog'},{id:'t3',t:'Decide which sources to trust',h:1,c:'hum'},{id:'t4',t:'Format citations',h:1,c:'ai'},{id:'t5',t:'Discuss a case in seminar',h:2,c:'hum'},{id:'t6',t:'Practice problem sets',h:3,c:''},{id:'t7',t:'Present findings to a real audience',h:1,c:''}];
+let S={mirror:{notes:'',chips:[]},sort:{course:'',tasks:SAMPLE,shift:50,sample:true},enc:{},pins:[],adapt:{},edge:{},rd:{},me:{},commit:'',mine:[]};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)S=Object.assign(S,o)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}renderZine();marks()};
+const getp=p=>p.split('.').reduce((o,k)=>o?.[k],S);
+const setp=(p,v)=>{const ks=p.split('.');let o=S;ks.slice(0,-1).forEach(k=>{o[k]=o[k]&&typeof o[k]==='object'?o[k]:{};o=o[k]});o[ks.at(-1)]=v};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)};
+
+/* cut-and-paste headings */
+const F=['f1','f2','f3','f5','f6','f2','f4'];
+$$('[data-r]').forEach((h,hi)=>{h.innerHTML=h.textContent.trim().split(/\s+/).map((w,i)=>`<span class="rn ${F[(hi*3+i*2)%F.length]}">${esc(w)}</span>`).join('')});
+
+/* timers */
+$$('.timer').forEach(el=>{const total=+el.dataset.sec;let left=total,iv=null;const b=$('b',el),go=$('.go',el);
+ const show=()=>{b.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');el.classList.toggle('end',left===0)};
+ const stop=()=>{clearInterval(iv);iv=null;go.textContent='▶';go.setAttribute('aria-label','Start timer')};
+ go.onclick=()=>{if(iv){stop();return}if(left===0)left=total;go.textContent='❚❚';go.setAttribute('aria-label','Pause timer');iv=setInterval(()=>{left=Math.max(0,left-1);show();if(!left)stop()},1000)};
+ $('.rs',el).onclick=()=>{stop();left=total;show()};show()});
+
+/* bound fields */
+$$('[data-k]').forEach(el=>{el.value=getp(el.dataset.k)||'';el.addEventListener('input',()=>{setp(el.dataset.k,el.value);$$(`[data-k="${el.dataset.k}"]`).forEach(o=>{if(o!==el)o.value=el.value});save();if(el.dataset.k.startsWith('edge'))edgePreview()})});
+
+/* mirror chips */
+const MC=['Voice','Local context','Lived experience','A real audience','Original data','Judgment calls','Ethics','Relationships','Stakes'];
+$('#mchips').innerHTML=MC.map(c=>`<button type="button" class="chip" aria-pressed="${S.mirror.chips.includes(c)}">${c}</button>`).join('');
+$('#mchips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const c=b.textContent,on=S.mirror.chips.includes(c);S.mirror.chips=on?S.mirror.chips.filter(x=>x!==c):[...S.mirror.chips,c];b.setAttribute('aria-pressed',!on);save()};
+
+/* the sort */
+const CL={ai:'AI',hum:'Human',tog:'Both'};
+const cardH=t=>`<div class="card" data-id="${esc(t.id)}"><button class="grip" type="button" aria-label="Drag ${esc(t.t)}"></button><div class="tt">${esc(t.t)}</div><div class="ctl"><span class="grp">${Object.keys(CL).map(c=>`<button type="button" data-to="${c}" class="${t.c===c?'on':''}" aria-pressed="${t.c===c}">${CL[c]}</button>`).join('')}</span><span class="grp hg"><button type="button" data-h="-1" aria-label="Fewer hours">−</button><span class="hrs">${t.h} hr/wk</span><button type="button" data-h="1" aria-label="More hours">+</button><button type="button" class="x" data-x aria-label="Remove task">✕</button></span></div></div>`;
+const seg=(c,v,tot)=>{const p=tot?v/tot*100:0;return `<div class="seg ${c}" style="width:${p}%">${p>=11?`<span>${Math.round(p)}%</span>`:''}</div>`};
+function renderSort(){const T=S.sort.tasks;$('#tray').innerHTML=T.filter(t=>!t.c).map(cardH).join('');
+ $$('.bin').forEach(b=>{$('.list',b).innerHTML=T.filter(t=>t.c===b.dataset.c).map(cardH).join('')});
+ const sum=c=>T.filter(t=>t.c===c).reduce((a,t)=>a+t.h,0);const ai=sum('ai'),hu=sum('hum'),tg=sum('tog'),tot=ai+hu+tg;
+ ['ai','hum','tog'].forEach((c,i)=>$('#h-'+c).textContent=[ai,hu,tg][i]+' hr');
+ const sh=S.sort.shift/100,ai2=ai*(1-sh),hu2=hu+ai*sh;
+ $('#bar-now').innerHTML=seg('ai',ai,tot)+seg('tog',tg,tot)+seg('hum',hu,tot);
+ $('#bar-to').innerHTML=seg('ai',ai2,tot)+seg('tog',tg,tot)+seg('hum',hu2,tot);
+ const pc=v=>tot?Math.round(v/tot*100)+'%':'0%';$('#r-now').textContent=pc(hu+tg/2);$('#r-to').textContent=pc(hu2+tg/2);
+ $('#r-hrs').textContent=tot+' hr/wk sorted';$('#s-sample').hidden=!S.sort.sample;
+ const r=$('#s-shift');r.value=S.sort.shift;r.style.setProperty('--p',S.sort.shift+'%');$('#s-shift-v').textContent=S.sort.shift+'%'}
+const task=id=>S.sort.tasks.find(t=>t.id===id);
+const moveTo=(id,c)=>{const t=task(id);if(t){t.c=c;S.sort.sample=false;renderSort();save()}};
+$('#sort').addEventListener('click',e=>{const card=e.target.closest('.card');if(!card)return;const t=task(card.dataset.id),b=e.target.closest('button');if(!b||!t)return;
+ if(b.dataset.to){moveTo(t.id,t.c===b.dataset.to?'':b.dataset.to)}
+ else if(b.dataset.h){t.h=Math.max(0,Math.min(20,t.h+ +b.dataset.h));renderSort();save()}
+ else if('x' in b.dataset){S.sort.tasks=S.sort.tasks.filter(x=>x!==t);renderSort();save()}});
+$('#s-add').onsubmit=e=>{e.preventDefault();const v=$('#s-new').value.trim();if(!v)return;if(S.sort.sample){S.sort.tasks=S.sort.tasks.filter(t=>t.c==='x');S.sort.sample=false}S.sort.tasks.push({id:'t'+Date.now().toString(36),t:v,h:2,c:''});$('#s-new').value='';renderSort();save()};
+$('#s-shift').oninput=e=>{S.sort.shift=+e.target.value;renderSort();save()};
+/* pointer drag by grip */
+let drag=null;
+document.addEventListener('pointerdown',e=>{const g=e.target.closest('.grip');if(!g)return;const card=g.closest('.card');e.preventDefault();
+ const r=card.getBoundingClientRect(),ghost=card.cloneNode(true);ghost.classList.add('drag');ghost.style.width=r.width+'px';ghost.style.left=r.left+'px';ghost.style.top=r.top+'px';document.body.appendChild(ghost);
+ drag={id:card.dataset.id,ghost,dx:e.clientX-r.left,dy:e.clientY-r.top};card.style.opacity=.35;g.setPointerCapture?.(e.pointerId)});
+const binAt=(x,y)=>{drag.ghost.style.display='none';const el=document.elementFromPoint(x,y);drag.ghost.style.display='';return el?.closest('.bin,.tray')};
+document.addEventListener('pointermove',e=>{if(!drag)return;drag.ghost.style.left=(e.clientX-drag.dx)+'px';drag.ghost.style.top=(e.clientY-drag.dy)+'px';$$('.bin').forEach(b=>b.classList.remove('over'));const b=binAt(e.clientX,e.clientY);if(b?.classList.contains('bin'))b.classList.add('over')});
+const endDrag=e=>{if(!drag)return;const b=e.type==='pointerup'?binAt(e.clientX,e.clientY):null;drag.ghost.remove();$$('.bin').forEach(x=>x.classList.remove('over'));const id=drag.id;drag=null;if(b)moveTo(id,b.dataset.c||'');else renderSort()};
+document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
+
+/* frameworks */
+const FW=[['Rhetoric','Who is this output for, what is it trying to do, and does it work for that audience?','Have students rewrite an AI answer for a specific, real reader.'],['Critical thinking',"What's assumed, what's missing, and how would I check it?",'Students verify three claims in an AI answer against course sources.'],['Reflection','What did I think before, what do I think now, and what changed my mind?','A two-minute before-and-after note on every AI-assisted task.'],['Design thinking','Who is the real person this serves, and what would make it better for them?','Students test an AI-drafted solution with one real person and revise.'],['Writing as process','Where in the process does my own thinking happen, and is AI skipping it?','Students mark which parts of their process were theirs and why.'],['Communication','Can I explain, defend, or teach this to someone face to face?','A five-minute oral check after any AI-assisted project.']];
+$('#fw').innerHTML=FW.map(f=>`<button type="button" class="fwc" aria-expanded="false"><b>${f[0]}</b><span class="q">${f[1]}</span><span class="try">Try: ${f[2]}</span></button>`).join('');
+$('#fw').onclick=e=>{const b=e.target.closest('.fwc');if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')};
+
+/* encounter canvas */
+const ENC=[['task','The task','Which course task are you redesigning?'],['goal','Learning goal',"What should students be able to do afterward that they couldn't before?"],['before','Before AI','What do students commit to on their own first?'],['role',"AI's role",'Critic, opponent, simulated person, tutor, lab partner? Be specific.'],['push','The push-back moment','Where must students disagree with, correct, or improve on AI?'],['judge','The human judgment','What decision can only the student make?'],['after','After AI','How do students reflect: written, spoken, or in conversation?'],['evid','Evidence of learning','What will you grade? Not just the final artifact.']];
+$('#canvas').innerHTML=ENC.map(f=>`<div class="field"><label class="f" for="enc-${f[0]}">${f[1]}<span class="hint">${f[2]}</span></label><textarea id="enc-${f[0]}" data-k="enc.${f[0]}"></textarea></div>`).join('');
+$$('#canvas [data-k]').forEach(el=>{el.value=getp(el.dataset.k)||'';el.oninput=()=>{setp(el.dataset.k,el.value);save()}});
+
+/* use cases */
+const UC=[['Critique the Bot','Students get an AI answer to a course question and grade it with your rubric, marking errors, gaps and weak reasoning.','Expert judgment, source checking','Critical thinking','Any course'],['Argue With It',"AI takes the opposing side of a position the student holds. The student makes the strongest case and concedes where AI is right.",'Argument, intellectual humility','Rhetoric','History, political science, ethics, business'],['Simulated Client','AI plays a patient, customer or community member with a hidden need. Students interview to uncover it, then reflect on what they missed.','Listening, empathy, questioning','Design thinking','Social work, nursing, business, education'],['Think First, Then Compare','Students write a hypothesis, outline or plan before opening AI, then compare and explain the differences.','Independent reasoning, metacognition','Reflection','STEM, writing'],['Process Portfolio','Students submit their AI chat log plus a 300-word reflection on what they kept, changed and rejected.','Ownership, honest self-assessment','Writing as process','Any writing-heavy course'],['The Oral Defense','After an AI-assisted project, a five-minute conversation where students explain and defend their choices.','Communication, accountability','Communication','Capstones, labs, projects'],['Same Prompt, Five Audiences','AI drafts one message for five audiences. Students judge which works, why, and rewrite the weakest.','Audience awareness, tone','Rhetoric','Communication, marketing, health sciences'],['Local Knowledge Gap','Students ask AI about a local issue in their own city, then check the answer against people and records in the community.','Community knowledge, fieldwork','Critical thinking','Sociology, urban studies, journalism, public health'],['AI as Lab Partner','AI handles setup, boilerplate code or data cleaning. Students own the question, the interpretation and the limits.','Scientific judgment, interpretation','Design thinking','Computer science, data science, biology'],['Prompt as Thesis','Students write and revise the prompt as a rhetorical act, then explain how each revision changed the output.','Precision, intent, revision','Writing as process','First-year writing, any intro course']];
+let ucFilter='All';
+const fws=['All',...new Set(UC.map(u=>u[3]))];
+const renderUC=()=>{$('#ucf').innerHTML=fws.map(f=>`<button type="button" class="chip" aria-pressed="${f===ucFilter}">${f}</button>`).join('');
+ $('#uc').innerHTML=UC.map((u,i)=>[u,i]).filter(([u])=>ucFilter==='All'||u[3]===ucFilter).map(([u,i])=>{const pin=S.pins.includes(i);return `<article class="ucc${pin?' pinned':''}" data-i="${i}"><span class="fwtag">${u[3]}</span><h3>${u[0]}</h3><p style="margin:0">${u[1]}</p><div class="row2"><b>Builds:</b> ${u[2]}</div><div class="row2"><b>Fits:</b> ${u[4]}</div><div class="act"><button type="button" class="btn sm ${pin?'':'ghost'}" data-pin aria-pressed="${pin}">${pin?'Pinned':'Pin'}</button><button type="button" class="btn sm ghost" data-ad>Adapt it</button></div><div class="adapt"><label class="f" for="ad-${i}">What would this look like in my field next week?</label><textarea id="ad-${i}" data-ai="${i}">${esc(S.adapt[i]||'')}</textarea><button type="button" class="btn sm pk" data-post>Post to the wall</button></div></article>`}).join('')};
+$('#ucf').onclick=e=>{const b=e.target.closest('.chip');if(b){ucFilter=b.textContent;renderUC()}};
+$('#uc').addEventListener('click',e=>{const a=e.target.closest('.ucc');if(!a)return;const i=+a.dataset.i;
+ if(e.target.closest('[data-pin]')){S.pins=S.pins.includes(i)?S.pins.filter(x=>x!==i):[...S.pins,i];save();renderUC()}
+ if(e.target.closest('[data-ad]')){a.classList.toggle('open');if(a.classList.contains('open'))$('textarea',a).focus()}
+ if(e.target.closest('[data-post]')){const v=(S.adapt[i]||'').trim();if(!v){toast('Write your adaptation first');return}post({kind:UC[i][0],text:v})}});
+$('#uc').addEventListener('input',e=>{const t=e.target.closest('[data-ai]');if(t){S.adapt[t.dataset.ai]=t.value;save()}});
+
+/* human edge */
+const EX=[['Biology','AI can summarize the literature, but a scientist decides which question is worth a year of lab time.'],['Business','AI can draft a marketing plan, but a strategist reads the room in a client meeting and earns trust.'],['English','AI can produce fluent prose, but a writer has something to say and a reason to say it to this audience now.'],['Computer Science','AI can write the function, but an engineer decides what should be built, for whom, and what could go wrong.'],['Social Work','AI can list community resources, but a practitioner builds the relationship that gets someone to actually use them.']];
+$('#ex').innerHTML=EX.map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('');
+const exS=d=>{const s=$('#ex'),w=s.firstElementChild.getBoundingClientRect().width+12;s.scrollBy({left:d*w,behavior:'smooth'})};
+$('#exp').onclick=()=>exS(-1);$('#exn').onclick=()=>exS(1);
+$('#ex').tabIndex=0;$('#ex').setAttribute('aria-label','Example statements');$('#ex').onkeydown=e=>{if(e.key==='ArrowRight')exS(1);if(e.key==='ArrowLeft')exS(-1)};
+const stmt=()=>{const e=S.edge;return e.ai&&e.hu?`In my field, AI can ${e.ai}, but a graduate who is good at being human can ${e.hu}${e.bc?`, because ${e.bc}`:''}.`:''};
+const edgePreview=()=>{$('#e-preview').textContent=stmt()?'Ready to post on the wall below.':'Fill in the first two blanks to post this to the wall.'};
+const RD=[['asg','Assignment'],['time','Where student time goes'],['role',"AI's role"],['grade','What I grade'],['cap','Human capacity it builds']];
+$('#rd tbody').innerHTML=RD.map(r=>`<tr><td>${r[1]}</td><td><textarea data-k="rd.${r[0]}b" aria-label="${r[1]}, before" placeholder="${r[0]==='role'?'Not addressed, or banned':''}"></textarea></td><td><textarea data-k="rd.${r[0]}a" aria-label="${r[1]}, after"></textarea></td></tr>`).join('');
+$$('#rd [data-k]').forEach(el=>{el.value=getp(el.dataset.k)||'';el.oninput=()=>{setp(el.dataset.k,el.value);save()}});
+
+/* the wall: shared through Firebase when wall-firebase.js connects, else this device */
+let live=null,uid=null,wallDocs=[];
+const setStat=(on,msg)=>{const s=$('#wstat');s.classList.toggle('live',on);$('span',s).textContent=msg};
+function renderWall(){let items;
+ if(live)items=wallDocs.map(d=>({...d,own:d.uid===uid}));
+ else items=(S.mine||[]).map(it=>({...it,name:S.me.name,disc:S.me.disc,own:true}));
+ items.sort((a,b)=>(b.t||0)-(a.t||0));
+ const g=$('#wallg');g.innerHTML='';
+ if(!items.length){g.innerHTML='<div class="empty">Nothing on the wall yet. Write your human edge statement above, then post it here.</div>';return}
+ items.forEach(it=>{const p=document.createElement('div');p.className='post';const k=document.createElement('span');k.className='kind';k.textContent=it.kind==='edge'?'Human edge':'Adapted: '+it.kind;const q=document.createElement('q');q.textContent=it.text;const w=document.createElement('div');w.className='who';w.textContent=[it.name||'Anonymous',it.disc].filter(Boolean).join(', ');p.append(k,q,w);
+  if(it.own){const d=document.createElement('button');d.type='button';d.className='del';d.textContent='Remove';d.onclick=()=>unpost(it);p.append(d)}g.append(p)})}
+async function post(it){const name=(S.me.name||'').trim();if(!name){toast('Add your first name at the top of the Wall');location.hash='wall';$('#w-name').focus();return}
+ const entry={kind:String(it.kind).slice(0,60),text:it.text.slice(0,400),t:Date.now()};
+ if(live){try{entry.id=await live.add({name:name.slice(0,40),disc:(S.me.disc||'').trim().slice(0,60),kind:entry.kind,text:entry.text,t:entry.t});toast('Posted to the wall')}catch(e){console.warn(e);toast("Couldn't reach the wall. Saved on this device.")}}
+ else toast('Saved to your wall on this device');
+ S.mine=[...(S.mine||[]),entry];save();renderWall()}
+async function unpost(it){if(live&&it.id){try{await live.remove(it.id)}catch(e){toast("Couldn't remove it. Try again.");return}}
+ S.mine=(S.mine||[]).filter(m=>it.id?m.id!==it.id:m.t!==it.t);save();renderWall()}
+$('#wform').onsubmit=e=>{e.preventDefault();const s=stmt();if(!s){toast('Fill in your Human Edge statement first');location.hash='edge';$('#e-ai').focus();return}post({kind:'edge',text:s})};
+$('#proj').onclick=()=>{const on=document.body.classList.toggle('proj');$('#proj').textContent=on?'Exit projector':'Projector view';if(on)$('#wall').scrollIntoView()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('proj'))$('#proj').click()});
+const offline=()=>{if(!live)setStat(false,'Wall offline: posts save on this device')};
+const wt=setTimeout(offline,10000);
+window.addEventListener('wall:offline',()=>{clearTimeout(wt);offline()});
+window.addEventListener('wall:ready',e=>{clearTimeout(wt);live=e.detail;uid=live.uid;
+ live.subscribe(docs=>{wallDocs=docs;setStat(true,'Live: '+docs.length+(docs.length===1?' post':' posts'));renderWall()},err=>{console.warn(err);live=null;offline();renderWall()})});
+setStat(false,'Connecting…');renderWall();
+
+/* your zine */
+function zineText(){const e=S.edge,t=S.sort.tasks,sum=c=>t.filter(x=>x.c===c).reduce((a,x)=>a+x.h,0),tot=sum('ai')+sum('hum')+sum('tog');
+ const L=[];L.push('BEING GOOD AT BEING HUMAN'+(S.me.name?' / '+S.me.name:'')+(S.me.disc?', '+S.me.disc:''),'');
+ if(stmt())L.push('MY HUMAN EDGE',stmt(),'');
+ const caps=[e.c1,e.c2,e.c3].filter(Boolean);if(caps.length)L.push('CAPACITIES MY FIELD NEEDS',...caps.map(c=>'- '+c),'');
+ if(tot)L.push('THE SORT'+(S.sort.course?' ('+S.sort.course+')':''),`AI ${sum('ai')} hr, Human ${sum('hum')} hr, Together ${sum('tog')} hr. Shifting ${S.sort.shift}% of AI-column time to human work.`,'');
+ const enc=ENC.filter(f=>S.enc[f[0]]);if(enc.length)L.push('MY ENCOUNTER',...enc.map(f=>f[1]+': '+S.enc[f[0]]),'');
+ if(S.pins.length)L.push('USE CASES I PINNED',...S.pins.map(i=>'- '+UC[i][0]+(S.adapt[i]?': '+S.adapt[i]:'')),'');
+ const rd=RD.filter(r=>S.rd[r[0]+'b']||S.rd[r[0]+'a']);if(rd.length)L.push('ASSIGNMENT REDESIGN',...rd.map(r=>`${r[1]}: ${S.rd[r[0]+'b']||'-'} -> ${S.rd[r[0]+'a']||'-'}`),'');
+ if(S.mirror.chips.length||S.mirror.notes)L.push('THE MIRROR',[S.mirror.chips.join(', '),S.mirror.notes].filter(Boolean).join('. '),'');
+ if(S.commit)L.push('MY COMMITMENT',S.commit);return L.join('\n').trim()}
+function renderZine(){const e=S.edge,z=$('#zout');const blk=(h,v)=>`<div><h3>${h}</h3><div class="zs">${esc(v)}</div></div>`;
+ const caps=[e.c1,e.c2,e.c3].filter(Boolean).map(c=>'• '+c).join('\n');
+ z.innerHTML=`<div class="zt">${esc(stmt()||'Your human edge statement will print here.')}</div><div class="small">${esc([S.me.name,S.me.disc].filter(Boolean).join(', ')||'Add your name and discipline on the Wall.')}</div><div class="zgrid">${blk('Capacities my field needs',caps)}${blk('My encounter',ENC.filter(f=>S.enc[f[0]]).slice(0,4).map(f=>f[1]+': '+S.enc[f[0]]).join('\n'))}${blk('Use cases I pinned',S.pins.map(i=>'• '+UC[i][0]).join('\n'))}${blk('My commitment',S.commit||'')}</div>`}
+$('#zcopy').onclick=async()=>{try{await navigator.clipboard.writeText(zineText());toast('Copied. Paste it into an email or your notes.')}catch(e){toast("Couldn't copy here. Try selecting the text.")}};
+$('#zdl').hidden=false;
+$('#zdl').onclick=()=>{const u=URL.createObjectURL(new Blob([zineText()],{type:'text/plain'})),a=document.createElement('a');a.href=u;a.download='my-human-edge-zine.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+let armed=false;$('#zreset').onclick=()=>{if(!armed){armed=true;$('#zreset').textContent='Tap again to erase everything';setTimeout(()=>{armed=false;$('#zreset').textContent='Start over'},3000);return}try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
+
+/* contents strip: current section + done marks */
+const done={mirror:()=>S.mirror.chips.length||S.mirror.notes,sort:()=>!S.sort.sample,encounter:()=>Object.values(S.enc).some(Boolean),gallery:()=>S.pins.length,edge:()=>stmt(),wall:()=>(S.mine||[]).length,zine:()=>S.commit};
+function marks(){$$('#toc a').forEach(a=>a.classList.toggle('done',!!done[a.dataset.s]?.()))}
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){$$('#toc a').forEach(a=>{const on=a.dataset.s===en.target.id;a.classList.toggle('on',on);if(on){const row=$('#toc');row.scrollTo({left:a.offsetLeft-row.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}})}}),{rootMargin:'-45% 0px -50% 0px'});
+$$('section[id]').forEach(s=>io.observe(s));
+
+renderSort();renderUC();edgePreview();renderZine();marks();
+}
+</script>
+<script type="module" src="wall-firebase.js"></script>
+</body>
+</html>
